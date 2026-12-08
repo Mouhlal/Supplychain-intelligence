@@ -1,0 +1,26 @@
+# Data manipulation
+pandas # Manipuler les données
+numpy # Manipuler les données numériques
+pyarrow # Manipuler les fichiers Parquet
+
+# Data visualization
+matplotlib # Visualiser les données
+seaborn # Visualiser les données (interface plus simple)
+
+# Configuration
+python-dotenv # Gérer les variables d'environnement
+pyyaml # Manipuler les fichiers YAML
+
+# Database
+sqlalchemy # ORM pour la base de données
+psycopg2-binary # Pilote PostgreSQL
+
+# Utilities
+requests # Faire des requêtes HTTP
+
+# Notebooks
+jupyterlab
+ipykernel
+
+# Testing
+pytest

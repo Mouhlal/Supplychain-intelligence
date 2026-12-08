@@ -1,0 +1,45 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw and generated data
+data/raw/*
+data/rejected/*
+data/synthetic/*
+
+# Lakehouse data
+lakehouse/bronze/*
+lakehouse/silver/*
+lakehouse/gold/*
+
+# Spark
+spark-warehouse/
+metastore_db/
+checkpoints/
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Airflow
+logs/
+airflow.db/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Keep empty directories
+!.gitkeep
