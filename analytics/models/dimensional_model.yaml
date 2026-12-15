@@ -1,0 +1,106 @@
+project: supplychain-intelligence
+
+layer: gold
+
+dimensions:
+
+  dim_customer:
+    grain: one row per source customer_id
+    source: olist_customers_dataset
+    primary_key: customer_key
+    business_key: customer_id
+    columns:
+      customer_key: long
+      customer_id: string
+      customer_unique_id: string
+      customer_city: string
+      customer_state: string
+      customer_zip_code_prefix: string
+
+  dim_date:
+    grain: one row per calendar day
+    primary_key: date_key
+    columns:
+      date_key: integer
+      full_date: date
+      year: integer
+      quarter: integer
+      month: integer
+      day: integer
+      day_of_week: integer
+      is_weekend: boolean
+
+  dim_product:
+    grain: one row per product
+    source: olist_products_dataset
+    primary_key: product_key
+    business_key: product_id
+    columns:
+      product_key: long
+      product_id: string
+      product_category_name: string
+      product_weight_g: double
+      product_length_cm: double
+      product_height_cm: double
+      product_width_cm: double
+
+  dim_seller:
+    grain: one row per seller
+    source: olist_sellers_dataset
+    primary_key: seller_key
+    business_key: seller_id
+    columns:
+      seller_key: long
+      seller_id: string
+      seller_city: string
+      seller_state: string
+      seller_zip_code_prefix: string
+
+facts:
+
+  fact_orders:
+    grain: one row per order
+    source: olist_orders_dataset
+    primary_key: order_id
+
+    foreign_keys:
+      customer_key: dim_customer.customer_key
+      purchase_date_key: dim_date.date_key
+      estimated_date_key: dim_date.date_key
+      delivered_date_key: dim_date.date_key
+
+    columns:
+      order_id: string
+      customer_key: long
+      purchase_date_key: integer
+      estimated_date_key: integer
+      delivered_date_key: integer
+      order_status: string
+      delivery_days: integer
+      estimated_days: integer
+      delay_days: integer
+      is_late: integer
+
+  fact_order_items:
+    grain: one row per order item
+    source: olist_order_items_dataset
+
+    primary_key:
+      - order_id
+      - order_item_id
+
+    foreign_keys:
+      customer_key: dim_customer.customer_key
+      purchase_date_key: dim_date.date_key
+      product_key: dim_product.product_key
+      seller_key: dim_seller.seller_key
+
+    columns:
+      order_id: string
+      order_item_id: integer
+      customer_key: long
+      purchase_date_key: integer
+      product_key: long
+      seller_key: long
+      price: decimal(12,2)
+      freight_value: decimal(12,2)
