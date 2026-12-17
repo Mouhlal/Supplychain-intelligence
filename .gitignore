@@ -16,9 +16,9 @@ data/rejected/*
 data/synthetic/*
 
 # Lakehouse data
-lakehouse/bronze/*
-lakehouse/silver/*
-lakehouse/gold/*
+data/lakehouse/bronze/*
+data/lakehouse/silver/*
+data/lakehouse/gold/*
 
 # Spark
 spark-warehouse/
