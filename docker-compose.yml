@@ -1,6 +1,8 @@
 name: supplychain-intelligence
 
 services:
+
+  # PostgreSQL
   postgres:
     image: postgres:16
     container_name: supplychain-postgres
@@ -28,8 +30,45 @@ services:
       timeout: 5s
       retries: 5
 
+  # Apache NiFi
+  nifi:
+    image: apache/nifi:2.4.0
+    container_name: supplychain-nifi
+    restart: unless-stopped
+
+    ports:
+    - "127.0.0.1:8444:8443"
+
+    environment:
+      NIFI_WEB_HTTPS_PORT: 8443
+      SINGLE_USER_CREDENTIALS_USERNAME: ${NIFI_USERNAME}
+      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_PASSWORD}
+      NIFI_JVM_HEAP_INIT: 512m
+      NIFI_JVM_HEAP_MAX: 1g
+      NIFI_WEB_PROXY_HOST: "localhost:8444,127.0.0.1:8444"
+
+    volumes:
+      - ./data/raw:/opt/project/data/raw:ro
+      - ./data/landing:/opt/project/data/landing
+      - ./data/rejected:/opt/project/data/rejected
+      - nifi_conf:/opt/nifi/nifi-current/conf
+      - nifi_state:/opt/nifi/nifi-current/state
+      - nifi_database:/opt/nifi/nifi-current/database_repository
+      - nifi_flowfile:/opt/nifi/nifi-current/flowfile_repository
+      - nifi_content:/opt/nifi/nifi-current/content_repository
+      - nifi_provenance:/opt/nifi/nifi-current/provenance_repository
+
+    networks:
+      - supplychain-network
+
 volumes:
   postgres_data:
+  nifi_conf:
+  nifi_state:
+  nifi_database:
+  nifi_flowfile:
+  nifi_content:
+  nifi_provenance:
 
 networks:
   supplychain-network:
