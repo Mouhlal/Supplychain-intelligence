@@ -1,0 +1,12 @@
+{
+    "table_name": "order_payments",
+    "validation_timestamp": "2026-12-17T20:38:30.633855+00:00",
+    "success": true,
+    "statistics": {
+        "evaluated_expectations": 7,
+        "successful_expectations": 7,
+        "unsuccessful_expectations": 0,
+        "success_percent": 100.0
+    },
+    "failed_expectations": []
+}

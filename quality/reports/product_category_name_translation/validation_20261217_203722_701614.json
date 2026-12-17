@@ -1,0 +1,12 @@
+{
+    "table_name": "product_category_name_translation",
+    "validation_timestamp": "2026-12-17T20:37:22.701614+00:00",
+    "success": true,
+    "statistics": {
+        "evaluated_expectations": 3,
+        "successful_expectations": 3,
+        "unsuccessful_expectations": 0,
+        "success_percent": 100.0
+    },
+    "failed_expectations": []
+}

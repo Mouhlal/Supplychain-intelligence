@@ -1,0 +1,39 @@
+{
+    "table_name": "order_items",
+    "validation_timestamp": "2026-12-17T20:20:18.653369+00:00",
+    "success": false,
+    "statistics": {
+        "evaluated_expectations": 9,
+        "successful_expectations": 6,
+        "unsuccessful_expectations": 3,
+        "success_percent": 66.66666666666666
+    },
+    "failed_expectations": [
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "parameters": {
+                "batch_id": "supplychain_spark-order_items",
+                "column": "price",
+                "min_value": 0.0
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "parameters": {
+                "batch_id": "supplychain_spark-order_items",
+                "column": "freight_value",
+                "min_value": 0.0
+            }
+        },
+        {
+            "expectation_type": "expect_compound_columns_to_be_unique",
+            "parameters": {
+                "batch_id": "supplychain_spark-order_items",
+                "column_list": [
+                    "order_id",
+                    "order_item_id"
+                ]
+            }
+        }
+    ]
+}
