@@ -1,0 +1,115 @@
+
+x-airflow-common: &airflow-common
+
+  build:
+    context: ./orchestration
+    dockerfile: Dockerfile
+
+  environment: &airflow-env
+
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-postgres:5432/airflow
+
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+
+    AIRFLOW__CORE__PARALLELISM: "1"
+
+    AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
+
+    AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/supplychain/orchestration/dags
+
+    AIRFLOW__LOGGING__BASE_LOG_FOLDER: /opt/supplychain/orchestration/logs
+
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET:?Set AIRFLOW_JWT_SECRET in .env}
+
+    PYTHONPATH: /opt/supplychain
+
+    MLFLOW_TRACKING_URI: http://host.docker.internal:5001
+
+  volumes:
+    - ./:/opt/supplychain
+    - airflow_home:/opt/airflow
+
+  depends_on:
+    airflow-postgres:
+      condition: service_healthy
+
+services:
+
+  airflow-postgres:
+
+    image: postgres:16
+
+    container_name: supplychain-airflow-postgres
+
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+
+    volumes:
+      - airflow_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+
+  airflow-init:
+
+    <<: *airflow-common
+
+    container_name: supplychain-airflow-init
+
+    command: db migrate
+
+    restart: "no"
+
+  airflow-apiserver:
+
+    <<: *airflow-common
+
+    container_name: supplychain-airflow-apiserver
+
+    command: api-server
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    restart: unless-stopped
+
+  airflow-scheduler:
+
+    <<: *airflow-common
+
+    container_name: supplychain-airflow-scheduler
+
+    command: scheduler
+
+    restart: unless-stopped
+
+  airflow-dag-processor:
+
+    <<: *airflow-common
+
+    container_name: supplychain-airflow-dag-processor
+
+    command: dag-processor
+
+    restart: unless-stopped
+
+volumes:
+
+  airflow_postgres_data:
+
+  airflow_home:

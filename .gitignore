@@ -35,6 +35,14 @@ models/delivery_delay/
 # Airflow
 logs/
 airflow.db/
+mlflow.db*
+orchestration/logs/
+__pycache__/
+*.pyc
+mlflow.db*
+orchestration/logs/
+models/delivery_delay/
+
 
 # IDE
 .vscode/

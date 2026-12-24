@@ -1,0 +1,9 @@
+pyspark==4.0.0
+delta-spark==4.0.0
+great-expectations>=1.0,<2.0
+psycopg[binary]
+python-dotenv
+pandas
+numpy
+pyarrow
+mlflow==3.19.0

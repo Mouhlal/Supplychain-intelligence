@@ -1,0 +1,24 @@
+{
+    "experiment": "SupplyChain-Delivery-Delay",
+    "best_model": "logistic_regression",
+    "runs": [
+        {
+            "model": "logistic_regression",
+            "run_id": "58f2059710c942048330048a737d9d04",
+            "model_uri": "runs:/58f2059710c942048330048a737d9d04/model",
+            "selected": true
+        },
+        {
+            "model": "gradient_boosted_trees",
+            "run_id": "de06c563eab44e8580e694e2f41408a7",
+            "model_uri": "runs:/de06c563eab44e8580e694e2f41408a7/model",
+            "selected": false
+        },
+        {
+            "model": "random_forest",
+            "run_id": "e288f5db03334d28a504d8103a62b93c",
+            "model_uri": "runs:/e288f5db03334d28a504d8103a62b93c/model",
+            "selected": false
+        }
+    ]
+}

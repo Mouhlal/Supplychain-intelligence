@@ -1,5 +1,5 @@
 {
-    "created_at": "2026-12-24T01:32:16.248964+00:00",
+    "created_at": "2026-12-24T03:12:36.662815+00:00",
     "selection_metric": "pr_auc",
     "train_records": 67444,
     "validation_records": 14470,
@@ -19,7 +19,7 @@
             "fp": 3976,
             "fn": 213,
             "model": "logistic_regression",
-            "training_seconds": 8.23
+            "training_seconds": 13.33
         },
         {
             "accuracy": 0.9299930891499655,
@@ -33,7 +33,7 @@
             "fp": 484,
             "fn": 529,
             "model": "gradient_boosted_trees",
-            "training_seconds": 5.09
+            "training_seconds": 18.02
         },
         {
             "accuracy": 0.7750518313752591,
@@ -47,7 +47,7 @@
             "fp": 2905,
             "fn": 350,
             "model": "random_forest",
-            "training_seconds": 3.98
+            "training_seconds": 22.44
         }
     ]
 }

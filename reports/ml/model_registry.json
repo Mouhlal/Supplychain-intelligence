@@ -1,0 +1,8 @@
+{
+    "registered_model": "SupplyChainDeliveryDelay",
+    "algorithm": "logistic_regression",
+    "version": "2",
+    "alias": "candidate",
+    "run_id": "58f2059710c942048330048a737d9d04",
+    "decision_threshold": 0.7
+}
