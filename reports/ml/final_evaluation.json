@@ -1,0 +1,19 @@
+{
+    "created_at": "2026-12-24T01:34:18.698050+00:00",
+    "evaluation_dataset": "test",
+    "model": "logistic_regression",
+    "threshold": 0.7,
+    "test_records": 14556,
+    "metrics": {
+        "accuracy": 0.8506457818081891,
+        "precision": 0.06976744186046512,
+        "recall": 0.2032258064516129,
+        "f1": 0.10387469084913438,
+        "roc_auc": 0.6359643508573751,
+        "pr_auc": 0.06955398850189855,
+        "tp": 126,
+        "tn": 12256,
+        "fp": 1680,
+        "fn": 494
+    }
+}

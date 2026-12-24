@@ -30,6 +30,7 @@ checkpoints/
 # MLflow
 mlruns/
 mlartifacts/
+models/delivery_delay/
 
 # Airflow
 logs/
