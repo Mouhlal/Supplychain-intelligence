@@ -19,6 +19,8 @@ data/synthetic/*
 data/lakehouse/bronze/*
 data/lakehouse/silver/*
 data/lakehouse/gold/*
+data/checkpoints/
+
 
 # Spark
 spark-warehouse/
