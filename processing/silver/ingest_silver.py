@@ -1,7 +1,7 @@
 from pyspark.sql import functions as F
 
 from processing.spark_session import create_spark_session
-
+from pyspark import StorageLevel
 from processing.silver.config import (
     BRONZE_DIR,
     SILVER_DIR,
@@ -115,8 +115,8 @@ def process_table(spark, table_name, reference_tables):
         allowMissingColumns=True
     )
 
-    valid_df = valid_df.persist()
-    invalid_df = invalid_df.persist()
+    valid_df = valid_df.persist(StorageLevel.DISK_ONLY)
+    invalid_df = invalid_df.persist(StorageLevel.DISK_ONLY)
 
     try:
 

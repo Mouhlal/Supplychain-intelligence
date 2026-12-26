@@ -79,7 +79,6 @@ def remove_exact_duplicates(
     return df.dropDuplicates(
         business_columns + ["_casting_errors"]
     )
-
 def standardize_columns(
     df: DataFrame,
     table_name: str
