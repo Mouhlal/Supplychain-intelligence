@@ -6,7 +6,7 @@ __pycache__/
 
 # Environment variables
 .env
-
+.env.*
 # Jupyter
 .ipynb_checkpoints/
 
@@ -54,3 +54,14 @@ Thumbs.db
 
 # Keep empty directories
 !.gitkeep
+
+
+# Generated Lakehouse data
+data/lakehouse/
+data/landing/
+
+# Generated data quality reports
+quality/reports/*/validation_*.json
+
+# Generated serving reports
+reports/serving/

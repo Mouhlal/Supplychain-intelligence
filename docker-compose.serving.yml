@@ -1,0 +1,80 @@
+
+services:
+
+  serving-postgres:
+
+    image: postgres:16
+
+    container_name: supplychain-serving-postgres
+
+    environment:
+      POSTGRES_DB: ${SERVING_DB_NAME}
+      POSTGRES_USER: ${SERVING_DB_USER}
+      POSTGRES_PASSWORD: ${SERVING_DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5435:5432"
+
+    volumes:
+      - serving_postgres_data:/var/lib/postgresql/data
+      - ./serving/postgres/sql/01_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+  
+
+  superset:
+
+    build:
+      context: ./serving/superset
+      dockerfile: Dockerfile
+
+    container_name: supplychain-superset
+
+    environment:
+
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Missing secret key}
+
+      SUPERSET_META_PASSWORD: ${SUPERSET_META_PASSWORD:?Missing metadata password}
+
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+
+    ports:
+      - "127.0.0.1:8088:8088"
+
+    volumes:
+      - ./serving/superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+
+      - superset_home:/app/superset_home
+
+    depends_on:
+      serving-postgres:
+        condition: service_healthy
+
+    command:
+      - gunicorn
+      - --bind
+      - 0.0.0.0:8088
+      - --workers
+      - "1"
+      - --threads
+      - "4"
+      - --timeout
+      - "120"
+      - superset.app:create_app()
+
+    restart: unless-stopped
+
+
+volumes:
+
+  serving_postgres_data:
+  superset_home:

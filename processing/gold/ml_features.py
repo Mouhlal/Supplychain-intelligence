@@ -7,7 +7,7 @@ from processing.gold.config import (
     SILVER_DIR,
     ML_DIR
 )
-
+from pathlib import Path
 from processing.gold.analytics import register_gold_views
 
 from processing.gold.ingest_gold import write_gold_table
@@ -99,19 +99,32 @@ def build_item_features(
     """)
 
 def build_ml_features(
-    spark: SparkSession
+    spark: SparkSession,
+    silver_dir: Path = SILVER_DIR,
+    source: str | None = None
 ) -> DataFrame:
-
-    # 1. Read order timestamps from Silver
 
     orders = (
         spark.read.format("delta")
-        .load(str(SILVER_DIR / "orders"))
-        .select(
-            "order_id",
-            "order_purchase_timestamp",
-            "order_estimated_delivery_date"
+        .load(str(silver_dir / "orders"))
+    )
+
+    if source is not None:
+
+        orders = orders.filter(
+
+            (F.col("_source_system") == source)
+
+            & (F.col("_is_synthetic") == False)
         )
+
+    orders = orders.select(
+
+        "order_id",
+
+        "order_purchase_timestamp",
+
+        "order_estimated_delivery_date"
     )
 
     # 2. Read Gold fact table
