@@ -1,0 +1,1164 @@
+{
+  "dimensions/dim_date": [
+    {
+      "column": "date_key",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "full_date",
+      "type": "date",
+      "nullable": true
+    },
+    {
+      "column": "year",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "quarter",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "month",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "month_name",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "week_of_year",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "day",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "day_of_week",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "day_name",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "is_weekend",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "dimensions/dim_customer": [
+    {
+      "column": "customer_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "customer_key",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "customer_unique_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "customer_zip_code_prefix",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "customer_city",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "customer_state",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "dimensions/dim_product": [
+    {
+      "column": "product_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "product_key",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "product_category_name",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "product_category_name_english",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "product_name_lenght",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "product_description_lenght",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "product_photos_qty",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "product_weight_g",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "product_length_cm",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "product_height_cm",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "product_width_cm",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "product_volume_cm3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "dimensions/dim_seller": [
+    {
+      "column": "seller_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "seller_key",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "seller_zip_code_prefix",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "seller_city",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "seller_state",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "facts/fact_orders": [
+    {
+      "column": "order_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "customer_key",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "purchase_date_key",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "approved_date_key",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "carrier_date_key",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "delivery_date_key",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "estimated_date_key",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "order_status",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "delivery_days",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "delay_days",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "is_late",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "item_count",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(22,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_freight",
+      "type": "decimal(22,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_payment",
+      "type": "decimal(22,2)",
+      "nullable": true
+    },
+    {
+      "column": "payment_count",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "avg_review_score",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "review_count",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "facts/fact_order_items": [
+    {
+      "column": "order_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "order_item_id",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "customer_key",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "product_key",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "seller_key",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "purchase_date_key",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "shipping_limit_date_key",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "delivery_date_key",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "order_status",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "price",
+      "type": "decimal(12,2)",
+      "nullable": true
+    },
+    {
+      "column": "freight_value",
+      "type": "decimal(12,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_item_value",
+      "type": "decimal(13,2)",
+      "nullable": true
+    },
+    {
+      "column": "delivery_days",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "delay_days",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "is_late",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "marts/mart_delivery_performance": [
+    {
+      "column": "total_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "analyzable_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "on_time_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_rate",
+      "type": "decimal(27,2)",
+      "nullable": true
+    },
+    {
+      "column": "on_time_rate",
+      "type": "decimal(27,2)",
+      "nullable": true
+    },
+    {
+      "column": "avg_delivery_days",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "avg_delay_days",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(32,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_freight",
+      "type": "decimal(32,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_payment",
+      "type": "decimal(32,2)",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "marts/mart_regional_performance": [
+    {
+      "column": "state",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "total_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "analyzable_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_rate",
+      "type": "decimal(27,2)",
+      "nullable": true
+    },
+    {
+      "column": "avg_delivery_days",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "avg_delay_days",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(32,2)",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "marts/mart_monthly_performance": [
+    {
+      "column": "year",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "month",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "month_name",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "total_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "analyzable_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_rate",
+      "type": "decimal(27,2)",
+      "nullable": true
+    },
+    {
+      "column": "avg_delivery_days",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(32,2)",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "marts/mart_seller_performance": [
+    {
+      "column": "seller_key",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "seller_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "seller_city",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "seller_state",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "total_items",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "total_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "analyzable_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_rate",
+      "type": "decimal(27,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(22,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_freight",
+      "type": "decimal(22,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_item_value",
+      "type": "decimal(23,2)",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "marts/mart_category_performance": [
+    {
+      "column": "category",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "category_english",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "total_items",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "total_products",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "total_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "analyzable_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_rate",
+      "type": "decimal(27,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(22,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_freight",
+      "type": "decimal(22,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_item_value",
+      "type": "decimal(23,2)",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "marts/mart_delivery_cube": [
+    {
+      "column": "year",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "state",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "order_status",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "is_all_years",
+      "type": "tinyint",
+      "nullable": true
+    },
+    {
+      "column": "is_all_states",
+      "type": "tinyint",
+      "nullable": true
+    },
+    {
+      "column": "is_all_statuses",
+      "type": "tinyint",
+      "nullable": true
+    },
+    {
+      "column": "aggregation_level",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "total_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "analyzable_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_rate",
+      "type": "decimal(27,2)",
+      "nullable": true
+    },
+    {
+      "column": "avg_delivery_days",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(32,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_payment",
+      "type": "decimal(32,2)",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "marts/mart_time_rollup": [
+    {
+      "column": "year",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "quarter",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "month",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "aggregation_level",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "total_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "analyzable_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_rate",
+      "type": "decimal(27,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(32,2)",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "marts/mart_custom_aggregations": [
+    {
+      "column": "year",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "state",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "aggregation_level",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "total_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "analyzable_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_orders",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "late_rate",
+      "type": "decimal(27,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(32,2)",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "ml/delivery_delay_features": [
+    {
+      "column": "order_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "purchase_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    },
+    {
+      "column": "purchase_month",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "purchase_day_of_week",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "purchase_hour",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "purchase_is_weekend",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "estimated_delivery_days",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "item_count",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "distinct_products",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "distinct_sellers",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "distinct_categories",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "total_price",
+      "type": "decimal(22,2)",
+      "nullable": true
+    },
+    {
+      "column": "total_freight",
+      "type": "decimal(22,2)",
+      "nullable": true
+    },
+    {
+      "column": "avg_item_price",
+      "type": "decimal(16,6)",
+      "nullable": true
+    },
+    {
+      "column": "freight_ratio",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "total_weight_g",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "total_volume_cm3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "missing_weight_items",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "missing_volume_items",
+      "type": "bigint",
+      "nullable": true
+    },
+    {
+      "column": "cross_state_ratio",
+      "type": "decimal(6,5)",
+      "nullable": true
+    },
+    {
+      "column": "customer_state",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "is_late",
+      "type": "int",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    },
+    {
+      "column": "_gold_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    }
+  ],
+  "ml/delivery_delay_predictions": [
+    {
+      "column": "order_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "purchase_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    },
+    {
+      "column": "is_late",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "prediction",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "late_probability",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "risk_score",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "risk_level",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "model_name",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "decision_threshold",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "column": "prediction_timestamp",
+      "type": "timestamp",
+      "nullable": true
+    },
+    {
+      "column": "_source_system",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "column": "_is_synthetic",
+      "type": "boolean",
+      "nullable": true
+    }
+  ]
+}

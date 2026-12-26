@@ -1,0 +1,31 @@
+
+flowchart TD
+    A["Olist CSV"] --> B["NiFi / Bronze Ingestion"]
+    C["PostgreSQL"] --> D["Debezium + Kafka"]
+    D --> E["Bronze Streaming"]
+
+    B --> F["Bronze Delta"]
+    F --> G["Silver Transformation"]
+    E --> G
+    G --> H["Silver Unified"]
+
+    H --> I["Unified Gold"]
+    I --> J["4 Dimensions"]
+    I --> K["2 Fact Tables"]
+
+    J --> L["8 Data Marts"]
+    K --> L
+
+    L --> M["ML Feature Engineering"]
+    M --> N["Model Training"]
+    N --> O["Threshold Optimization"]
+    O --> P["Model Prediction"]
+    P --> Q["MLflow Tracking"]
+    Q --> R["Model Registry"]
+
+    L --> S["PostgreSQL Serving"]
+    P --> S
+    S --> T["Apache Superset"]
+
+    U["Prometheus + Exporters"] --> V["Grafana"]
+    V -.-> S
