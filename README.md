@@ -1,18 +1,20 @@
 # SupplyChain — Decision Intelligence Platform
 
 <p align="center">
-  **End-to-End Big Data, Data Engineering & Machine Learning Platform**
-  
-  *From Raw Data to Intelligent Logistics Decisions*
+  <strong>End-to-End Big Data, Data Engineering &amp; Machine Learning Platform</strong>
 </p>
 
 <p align="center">
-  ![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python)
-  ![Spark](https://img.shields.io/badge/Apache_Spark-4.0-orange?logo=apachespark)
-  ![Delta](https://img.shields.io/badge/Delta_Lake-Lakehouse-blue)
-  ![Kafka](https://img.shields.io/badge/Apache_Kafka-4.0-black?logo=apachekafka)
-  ![Airflow](https://img.shields.io/badge/Apache_Airflow-Orchestration-017CEE?logo=apacheairflow)
-  ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker)
+  <em>From Raw Data to Intelligent Logistics Decisions</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.13-blue?logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/Apache_Spark-4.0-orange?logo=apachespark" alt="Spark">
+  <img src="https://img.shields.io/badge/Delta_Lake-Lakehouse-blue" alt="Delta Lake">
+  <img src="https://img.shields.io/badge/Apache_Kafka-4.0-black?logo=apachekafka" alt="Kafka">
+  <img src="https://img.shields.io/badge/Apache_Airflow-Orchestration-017CEE?logo=apacheairflow" alt="Airflow">
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker" alt="Docker">
 </p>
 
 ---
